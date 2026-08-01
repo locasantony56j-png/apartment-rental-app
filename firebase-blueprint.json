@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "affiliate", "user"] },
+        "referralCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Rental application lead",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "propertyType": { "type": "string" },
+        "budget": { "type": "string" },
+        "bedBath": { "type": "string" },
+        "desiredCity": { "type": "string" },
+        "desiredState": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "referralCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "screenshot": { "type": "string" }
+      },
+      "required": ["firstName", "lastName", "email", "createdAt"]
+    },
+    "LoginAttempt": {
+      "title": "LoginAttempt",
+      "description": "Recorded login attempts",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" },
+        "ip": { "type": "string" }
+      },
+      "required": ["email", "timestamp"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" },
+        "userName": { "type": "string" },
+        "attachment": { "type": "string" }
+      },
+      "required": ["senderId", "receiverId", "timestamp"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "appLink": { "type": "string" },
+        "emailAlerts": { "type": "boolean" },
+        "browserNotifications": { "type": "boolean" },
+        "weeklyReport": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Rental leads"
+    },
+    "/loginAttempts/{attemptId}": {
+      "schema": "LoginAttempt",
+      "description": "Login audit logs"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Support chat messages"
+    },
+    "/settings/{settingId}": {
+      "schema": "Settings",
+      "description": "Global settings"
+    }
+  }
+}

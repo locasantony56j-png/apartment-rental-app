@@ -1,0 +1,8 @@
+{
+  "name": "Rental Application",
+  "description": "Premium rental lead-generation platform connecting renters with top-tier apartments and houses across America.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
